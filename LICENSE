@@ -1,0 +1,22 @@
+DRAFT pending counsel review
+
+OhAuthCat CLI Licence
+
+Copyright (c) 2026 OhAuthCat. All rights reserved. Proprietary and
+confidential.
+
+Subject to these terms, you may install and use this software, and modify it
+for use within your own applications, solely to access the OhAuthCat
+service.
+
+You may not:
+  - redistribute this software on a standalone basis, or outside your own
+    applications;
+  - use this software, or any modified version of it, with any service other
+    than OhAuthCat.
+
+Third-party components included in distributed binaries are licensed under
+their own terms, listed in THIRD_PARTY_LICENSES.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. The final
+licence text will be drafted by counsel and will replace this draft.
