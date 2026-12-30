@@ -30,7 +30,7 @@ Node.js 20 or newer, without installing:
 npx @ohauthcat/cli --help     # or: npm install -g @ohauthcat/cli
 ```
 
-Or download the archive for your platform from the [latest release](https://github.com/ohauthcat/cli/releases/latest): `ohauthcat_<version>_<os>_<arch>.tar.gz` (Windows: `.zip`) for `darwin`, `linux` (`amd64`, `arm64`) and `windows` (`amd64`). The `ohauthcat` binary sits at the root of the archive. macOS binaries are signed with an Apple Developer ID and notarized.
+Or download the archive for your platform from the [latest release](https://github.com/ohauthcat/cli/releases/latest): `ohauthcat_<version>_<os>_<arch>.tar.gz` (Windows: `.zip`) for `darwin`, `linux` (`amd64`, `arm64`) and `windows` (`amd64`). The `ohauthcat` binary sits at the root of the archive. There is no Windows on Arm build: on Windows 11 on Arm, use the x64 `windows_amd64` zip. macOS binaries are signed with an Apple Developer ID and notarized.
 
 Then sign in:
 
@@ -44,9 +44,11 @@ ohauthcat --help
 Every release has a `checksums.txt` (SHA-256) and its cosign signature `checksums.txt.sig`. With the OhAuthCat public key from https://ohauthcat.com/cli/cosign.pub:
 
 ```sh
-cosign verify-blob --key cosign.pub --signature checksums.txt.sig checksums.txt
+cosign verify-blob --key cosign.pub --signature checksums.txt.sig --insecure-ignore-tlog=true checksums.txt
 sha256sum --ignore-missing -c checksums.txt     # macOS: shasum -a 256 --ignore-missing -c checksums.txt
 ```
+
+You need cosign 2.6 or later. Our key signs `checksums.txt` directly and nothing is uploaded to the public transparency log, so `--insecure-ignore-tlog=true` tells cosign not to look there; the signature itself is still checked. cosign prints a warning about the flag, then `Verified OK`.
 
 ## Documentation
 
